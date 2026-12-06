@@ -15,8 +15,8 @@ jobs:
     name: Format and validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@v4.1.7
+      - uses: hashicorp/setup-terraform@v3.1.2
         with:
           terraform_version: "~1.17"
       - run: terraform fmt -check -recursive
@@ -30,17 +30,11 @@ jobs:
     env:
       TF_VAR_bucket_name: ${{ vars.BUCKET_NAME }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@v4.1.7
+      - uses: hashicorp/setup-terraform@v3.1.2
         with:
           terraform_version: "~1.17"
-      - name: Debug OIDC claims
-        run: |
-          curl -sH "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" \
-          | jq -r .value \
-          | python3 -c "import sys,json,base64; p=sys.stdin.read().strip().split('.')[1]; p+='='*(-len(p)%4); c=json.loads(base64.urlsafe_b64decode(p)); print({k:c.get(k) for k in ('sub','aud','repository')})"
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v4.3.1
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: eu-north-1
