@@ -7,8 +7,7 @@ on:
   pull_request:
 
 permissions:
-  id-token: write
-  contents: read
+   contents: read
 
 jobs:
   validate:
@@ -27,6 +26,9 @@ jobs:
     name: Terraform plan
     needs: validate
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     env:
       TF_VAR_bucket_name: ${{ vars.BUCKET_NAME }}
     steps:
