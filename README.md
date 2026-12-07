@@ -56,9 +56,11 @@ This project defines AWS resources declaratively, so the environment can be crea
 - Credentials are never stored in code; Terraform uses the AWS CLI configuration.
 - State files and `.tfvars` files are excluded through `.gitignore`.
 - The provider version is pinned, and `.terraform.lock.hcl` is committed for reproducible builds.
-
+- CI authenticates to AWS with OIDC and a read-only role, with no long-lived keys.
+- GitHub Actions are pinned to commit SHAs, and permissions are scoped per job.
+- Code is scanned with SonarCloud on every pull request.
 ## Roadmap
 
-- [ ] CI pipeline with GitHub Actions (`fmt`, `validate`, `plan`)
+- [x] CI pipeline with GitHub Actions (`fmt`, `validate`, `plan`)
 - [ ] Remote state in S3
 - [ ] Custom VPC with public and private subnets
