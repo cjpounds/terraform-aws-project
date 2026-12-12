@@ -36,6 +36,9 @@ jobs:
     name: Terraform plan
     needs: validate
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: s3-ec2
     permissions:
       id-token: write
       contents: read
