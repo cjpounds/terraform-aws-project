@@ -1,0 +1,18 @@
+
+# Downloaded providers and modules
+.terraform/
+
+# State files, which can contain secrets
+*.tfstate
+*.tfstate.*
+
+# Variable files, which may hold password or keys
+*.tfvars
+*.tfvars.json
+
+# Saved plan files and crash logs
+*.tfplan
+crash.log
+crash.*.log
+
+
