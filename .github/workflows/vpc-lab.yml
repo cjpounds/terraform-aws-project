@@ -6,12 +6,12 @@ on:
       - ".github/workflows/vpc-lab.yml"
 
 permissions:
-  id_token: write
+  id-token: write
   contents: read
 
 jobs:
   check:
-    runs_on: ubuntu_latest
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: vpc-lab
@@ -22,7 +22,7 @@ jobs:
         with:
           role-to-assume:  ${{ vars.AWS_ROLE_ARN }}
           aws-region: eu-north-1
-     - run: terraform fmt -check
-     - run: terraform init
-     - run: terraform validate
-     - run: terraform plan
+      - run: terraform fmt -check
+      - run: terraform init
+      - run: terraform validate
+      - run: terraform plan
