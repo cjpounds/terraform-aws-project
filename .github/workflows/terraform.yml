@@ -1,4 +1,5 @@
 
+
 name: Terraform CI
 
 on:
@@ -19,8 +20,9 @@ jobs:
   validate:
     name: Format and validate
     runs-on: ubuntu-latest
-    run:
-      working-directory: s3-ec2
+    defaults:
+      run:
+        working-directory: s3-ec2
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
@@ -34,6 +36,9 @@ jobs:
     name: Terraform plan
     needs: validate
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: s3-ec2
     permissions:
       id-token: write
       contents: read
