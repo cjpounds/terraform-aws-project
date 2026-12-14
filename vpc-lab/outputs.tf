@@ -16,3 +16,7 @@ output "private_subnet_id" {
 output "public_route_table_id" {
   value = aws_route_table.public.id
 }
+
+output "nat_public_ip" {
+  value = aws_eip.nat.public_ip
+}
