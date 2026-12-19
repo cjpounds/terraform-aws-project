@@ -42,7 +42,13 @@ resource "aws_route_table" "public" {
     gateway_id = aws_internet_gateway.igw.id
   }
 
-  tags = { Name = "lab-public-rt" }
+  route {
+    cidr_block                = var.vpc_b_cidr
+    vpc_peering_connection_id = aws_vpc_peering_connection.a_to_b.id
+
+  }
+
+  tags = { Name = "lab-b-rt" }
 
 }
 
@@ -81,3 +87,8 @@ resource "aws_route_table_association" "private" {
   subnet_id      = aws_subnet.private.id
   route_table_id = aws_route_table.private.id
 }
+
+data "aws_ssm_parameter" "al2023" {
+  name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+}
+
