@@ -49,10 +49,11 @@ resource "aws_vpc_security_group_ingress_rule" "b_icmp_from_a" {
 }
 
 resource "aws_instance" "b" {
-  ami                    = data.aws_ssm_parameter.al2023.value
-  instance_type          = var.instance_type
-  subnet_id              = aws_subnet.b.id
-  vpc_security_group_ids = [aws_security_group.b.id]
+  ami                         = data.aws_ssm_parameter.al2023.value
+  instance_type               = var.instance_type
+  subnet_id                   = aws_subnet.b.id
+  vpc_security_group_ids      = [aws_security_group.b.id]
+  associate_public_ip_address = false
 
   metadata_options {
     http_tokens = "required"
