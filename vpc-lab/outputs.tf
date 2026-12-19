@@ -34,7 +34,7 @@ output "private_instance_id" {
 }
 
 output "private_instance_ip" {
-  value = "aws_instance.private.private_ip"
+  value = aws_instance.private.private_ip
 }
 
 output "vpc_b_instance_ip" {

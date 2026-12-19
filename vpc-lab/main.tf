@@ -48,7 +48,7 @@ resource "aws_route_table" "public" {
 
   }
 
-  tags = { Name = "lab-public-rt" }
+  tags = { Name = "lab-b-rt" }
 
 }
 
