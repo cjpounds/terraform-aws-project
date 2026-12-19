@@ -20,3 +20,23 @@ output "public_route_table_id" {
 output "nat_public_ip" {
   value = aws_eip.nat.public_ip
 }
+
+output "public_instance_id" {
+  value = aws_instance.public.id
+}
+
+output "public_instance_ip" {
+  value = aws_instance.public.public_ip
+}
+
+output "private_instance_id" {
+  value = aws_instance.private.id
+}
+
+output "private_instance_ip" {
+  value = "aws_instance.private.private_ip"
+}
+
+output "vpc_b_instance_ip" {
+  value = aws_instance.b.private_ip
+}
