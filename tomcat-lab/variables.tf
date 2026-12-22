@@ -18,3 +18,7 @@ variable "private_subnet_cidrs" {
   default = ["10.20.11.0/24", "10.20.12.0/24"]
 }
 
+variable "admin_cidr" {
+  type    = string
+  default = "91.158.241.146/32"
+}
