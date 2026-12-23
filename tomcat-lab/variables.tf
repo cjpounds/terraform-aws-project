@@ -22,3 +22,14 @@ variable "admin_cidr" {
   type    = string
   default = "91.158.241.146/32"
 }
+
+
+variable "public_key" {
+  type    = string
+  default = "ssh-ed25519 REPLACE_ME"
+}
+
+variable "instance_type" {
+  type    = string
+  default = "t3.micro"
+}
