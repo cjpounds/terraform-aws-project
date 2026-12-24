@@ -21,3 +21,8 @@ output "jump_public_ip" {
 output "jump_private_ip" {
   value = aws_instance.jump.private_ip
 }
+
+
+output "nlb_dns_name" {
+  value = aws_lb.nlb.dns_name
+}
