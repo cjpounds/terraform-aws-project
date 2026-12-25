@@ -33,3 +33,19 @@ variable "instance_type" {
   type    = string
   default = "t3.micro"
 }
+
+
+variable "asg_min_size" {
+  type    = number
+  default = 2
+}
+
+variable "asg_desired_capacity" {
+  type    = number
+  default = 2
+}
+
+variable "asg_max_size" {
+  type    = number
+  default = 4
+}
